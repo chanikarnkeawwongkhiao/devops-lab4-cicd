@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>227302 DevOps — Student CI/CD Dashboard</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 2rem; display: flex; justify-content: center; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 2rem; max-width: 560px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+    h1 { margin-top: 0; font-size: 1.45rem; color: #38bdf8; }
+    .info-box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem; font-size: 0.92rem; line-height: 1.6; }
+    button { background: #0284c7; color: white; border: none; padding: 0.7rem 1.2rem; border-radius: 8px; font-weight: 600; cursor: pointer; margin-right: 0.5rem; }
+    button:hover { background: #0369a1; }
+    .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; background: #334155; }
+    .badge.ok { background: #065f46; color: #6ee7b7; }
+    .badge.error { background: #991b1b; color: #fca5a5; }
+    pre { background: #0f172a; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; border: 1px solid #334155; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>227302 DevOps — CI/CD Lab</h1>
+    <div class="info-box">
+      <div><strong>รหัสนิสิต:</strong> <span id="dispId">-</span></div>
+      <div><strong>ชื่อ-นามสกุล:</strong> <span id="dispName">-</span></div>
+      <div><strong>Backend API:</strong> <code id="dispUrl">-</code></div>
+    </div>
+
+    <div>
+      <button id="btnCheckin">เช็กอินส่งงาน (GET /)</button>
+      <button id="btnLeaderboard" style="background:#475569;">ดูอันดับทั้งห้อง (GET /leaderboard)</button>
+    </div>
+
+    <div style="margin-top:1rem;">
+      <span>สถานะ: </span><span id="statusBadge" class="badge">พร้อมทดสอบ</span>
+    </div>
+
+    <pre id="output">{ "hint": "กดปุ่ม 'เช็กอินส่งงาน' เพื่อยิง API ข้ามโดเมนไปยังเซิร์ฟเวอร์กลางของอาจารย์" }</pre>
+  </div>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
